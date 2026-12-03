@@ -1,4 +1,4 @@
-# WrtShiftSync 📱✨
+# CalShiftSync Web 📱✨
 
 Bem-vindo ao portal privado de sincronização de horários! Esta ferramenta foi concebida para simplificar a organização pessoal: pega no ficheiro PDF da escala de trabalho e transforma-o automaticamente num formato de calendário padrão (`.ics`), pronto a integrar em qualquer dispositivo (telemóvel, tablet ou computador) de forma rápida, privada e sem atritos.
 
@@ -78,6 +78,6 @@ security-todo/       Plano e registo da auditoria de segurança
 
 © **2026 Luís Duarte. Todos os direitos reservados.**
 
-- **Natureza Independente:** O **WrtShiftSync** é uma ferramenta utilitária independente, concebida e desenvolvida a título pessoal e em âmbito privado, fora do horário de trabalho, sem utilização de meios ou instruções de qualquer entidade empregadora ou empresarial. A ferramenta lê o formato do PDF da escala que o autor recebe enquanto colaborador; não contém nem acede a sistemas, dados ou documentação interna do empregador, e não é por este fornecida, avaliada ou aprovada.
+- **Natureza Independente:** O **CalShiftSync Web** é uma ferramenta utilitária independente, concebida e desenvolvida a título pessoal e em âmbito privado, fora do horário de trabalho, sem utilização de meios ou instruções de qualquer entidade empregadora ou empresarial. A ferramenta lê o formato do PDF da escala que o autor recebe enquanto colaborador; não contém nem acede a sistemas, dados ou documentação interna do empregador, e não é por este fornecida, avaliada ou aprovada.
 - **Isenção de Afiliação:** Este projeto não é endossado, patrocinado nem oficialmente afiliado a qualquer entidade, empresa ou marca, e não utiliza o nome de nenhuma.
 - **Proteção de Propriedade Intelectual:** Todos os direitos relativos à conceção do pipeline, arquitetura de parsing, código proprietário de suporte e identidade visual pertencem exclusivamente ao autor. A engenharia reversa, redistribuição não autorizada, descompilação ou integração corporativa sem consentimento prévio e expresso são estritamente proibidas nos termos da legislação aplicável.

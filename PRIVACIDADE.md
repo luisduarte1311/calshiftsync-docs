@@ -1,6 +1,6 @@
 # Privacidade e tratamento de dados
 
-> Documento técnico e aviso de privacidade do WrtShiftSync. Descreve o que o código faz hoje. Não é aconselhamento jurídico.
+> Documento técnico e aviso de privacidade do CalShiftSync Web. Descreve o que o código faz hoje. Não é aconselhamento jurídico.
 
 ## 1. Quem é o responsável
 
