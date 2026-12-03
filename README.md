@@ -65,6 +65,10 @@ PRIVACIDADE.md       Inventário de dados, aviso de privacidade, direitos e inci
 Dockerfile           Imagem Python usada pela web app e pelo serviço de webhooks
 docker-compose.yml   Definição da stack completa
 requirements-*.in/.txt Dependências Python (web e webhook), com hashes
+static/              Ficheiros estáticos da interface
+tests/               Testes automáticos (pytest), com dados fictícios
+parser_cli.py        Execução da leitura do PDF num processo separado
+docs/                Documentação interna: estado, histórico e plano
 security-todo/       Plano e registo da auditoria de segurança
 ```
 
@@ -81,3 +85,23 @@ security-todo/       Plano e registo da auditoria de segurança
 - **Natureza Independente:** O **CalShiftSync Web** é uma ferramenta utilitária independente, concebida e desenvolvida a título pessoal e em âmbito privado, fora do horário de trabalho, sem utilização de meios ou instruções de qualquer entidade empregadora ou empresarial. A ferramenta lê o formato do PDF da escala que o autor recebe enquanto colaborador; não contém nem acede a sistemas, dados ou documentação interna do empregador, e não é por este fornecida, avaliada ou aprovada.
 - **Isenção de Afiliação:** Este projeto não é endossado, patrocinado nem oficialmente afiliado a qualquer entidade, empresa ou marca, e não utiliza o nome de nenhuma.
 - **Proteção de Propriedade Intelectual:** Todos os direitos relativos à conceção do pipeline, arquitetura de parsing, código proprietário de suporte e identidade visual pertencem exclusivamente ao autor. A engenharia reversa, redistribuição não autorizada, descompilação ou integração corporativa sem consentimento prévio e expresso são estritamente proibidas nos termos da legislação aplicável.
+
+---
+
+# CalShiftSync Web (English)
+
+A private tool that turns a work schedule PDF into a standard calendar file (`.ics`) for any phone, tablet or computer.
+
+## For users
+- **Your data:** the PDF is processed and deleted right after reading (temporary file in memory). Extracted data stays in memory only, for 30 minutes per session, and is lost on restart. Schedules are not stored in a database, there is no history and nothing is shared with third parties. The code does not write names or employee numbers to logs (see `PRIVACIDADE.md`, in Portuguese, for exceptions and retention). If you request access, your name, store and phone number are kept for 60 days (pending request) or 180 days (key delivered), and the administrators receive them via WhatsApp.
+- **Access:** protected by an access key, rate limiting, 30-minute session tokens and an upload size limit. Without a key, use the "Pedir acesso" (request access) card.
+- **How to use:** open the link, enter your key, select the monthly schedule PDF, pick your profile and download the `.ics`.
+
+## Technical overview
+- **Stack:** FastAPI, Uvicorn, pdfplumber, ics, Jinja2, Tailwind CSS; Flask and Flask-Limiter for the webhook service, with Evolution API and PostgreSQL for WhatsApp access requests.
+- **Infrastructure:** a self-hosted Docker Compose stack with six services on separate networks, behind Nginx Proxy Manager (Let's Encrypt). Only ports 80 and 443 are exposed.
+- **Security:** secrets only in an unversioned `.env` file; PDF parsing in an isolated subprocess with time, CPU and memory limits (3 MB upload limit by default); authenticated webhooks; non-root, read-only containers with no Linux capabilities.
+- **Running (administrators):** create the `.env` file, then run `docker compose up -d --build`.
+
+## Legal notice
+© 2026 Luís Duarte. All rights reserved. CalShiftSync Web is an independent, personal project, built outside working hours, without any employer's resources or instructions. It reads the format of the schedule PDF the author receives as an employee; it does not contain or access any internal systems, data or documentation of the employer, and is not provided, reviewed or approved by them. It is not endorsed by or affiliated with any company or brand. Reverse engineering, unauthorised redistribution or corporate integration without prior written consent is prohibited under applicable law. The Portuguese version prevails.
