@@ -52,7 +52,7 @@ O projeto corre como uma stack **Docker Compose** com seis serviços em redes Do
 - **Parser isolado:** a leitura do PDF corre num subprocesso com limites de tempo, CPU e memória, e o upload tem tamanho máximo (3 MB por defeito).
 - **Webhook:** pedidos autenticados, comandos de admin só para administradores do grupo, gravação atómica do registo de membros e retenção de 60 e 180 dias; pedidos do site com chave interna, consentimento obrigatório e sem duplicados.
 - **Dados de infraestrutura fora do Git:** sessões do WhatsApp, base de dados e volumes do proxy não são versionados.
-- **Isolamento de Processos:** contentores sem root, com sistema de ficheiros só de leitura, sem capacidades Linux e com limites de memória e processos; redes Docker bridge separadas por função.
+- **Isolamento de Processos:** a web app e o serviço de webhooks correm sem root, com sistema de ficheiros só de leitura, sem capacidades Linux e com limites de memória, CPU e processos. Os outros quatro contentores (DNS dinâmico, proxy, Evolution API e PostgreSQL) têm `no-new-privileges`, limites de memória, CPU e processos e as capacidades Linux reduzidas ao mínimo, sem garantia de correrem sem root nem em modo só de leitura. Redes Docker bridge separadas por função.
 
 ### 4. Estrutura do Repositório
 ```
@@ -100,7 +100,7 @@ A private tool that turns a work schedule PDF into a standard calendar file (`.i
 ## Technical overview
 - **Stack:** FastAPI, Uvicorn, pdfplumber, ics, Jinja2, Tailwind CSS; Flask and Flask-Limiter for the webhook service, with Evolution API and PostgreSQL for WhatsApp access requests.
 - **Infrastructure:** a self-hosted Docker Compose stack with six services on separate networks, behind Nginx Proxy Manager (Let's Encrypt). Only ports 80 and 443 are exposed.
-- **Security:** secrets only in an unversioned `.env` file; PDF parsing in an isolated subprocess with time, CPU and memory limits (3 MB upload limit by default); authenticated webhooks; non-root, read-only containers with no Linux capabilities.
+- **Security:** secrets only in an unversioned `.env` file; PDF parsing in an isolated subprocess with time, CPU and memory limits (3 MB upload limit by default); authenticated webhooks. The web app and webhook containers run as non-root, read-only, with no Linux capabilities and with memory, CPU and process limits; the other four (dynamic DNS, proxy, Evolution API, PostgreSQL) have `no-new-privileges`, resource limits and Linux capabilities reduced to a minimum, without a guarantee of running as non-root or read-only. Docker networks are separated by role.
 - **Running (administrators):** create the `.env` file, then run `docker compose up -d --build`.
 
 ## Legal notice
